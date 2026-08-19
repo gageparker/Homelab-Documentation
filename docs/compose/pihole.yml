@@ -1,0 +1,24 @@
+version: '3'
+services:
+  pihole:
+    container_name: pihole
+    image: pihole/pihole:latest
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "80:80/tcp"
+    environment:
+      TZ: 'America/Chicago'
+      WEBPASSWORD: '<SET_YOUR_OWN_PASSWORD>'
+      # Required: Pi-hole's Docker image defaults to only responding to
+      # DNS queries from its own internal Docker network. Without this,
+      # it will silently ignore queries from other devices on the LAN.
+      FTLCONF_dns_listeningMode: 'all'
+    volumes:
+      - './etc-pihole:/etc/pihole'
+      - './etc-dnsmasq.d:/etc/dnsmasq.d'
+    restart: unless-stopped
+
+# Prerequisite: the host's systemd-resolved must have its DNS stub
+# listener disabled first, or this will fail to bind port 53.
+# See /docs/troubleshooting.md

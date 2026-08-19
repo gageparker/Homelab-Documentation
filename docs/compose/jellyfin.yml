@@ -1,0 +1,13 @@
+version: '3'
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    ports:
+      - "8096:8096"
+    volumes:
+      - '<PATH_TO_CONFIG_DIR>:/config'
+      - '<PATH_TO_MEDIA_DIR>:/media'
+    restart: unless-stopped
+
+# Access: http://<HOST_IP>:8096  (http, not https)

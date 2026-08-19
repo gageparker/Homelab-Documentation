@@ -1,0 +1,17 @@
+version: '3'
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:latest
+    container_name: uptime-kuma
+    ports:
+      - "3001:3001"
+    volumes:
+      - uptime-kuma-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  uptime-kuma-data:
+
+# Access: http://<HOST_IP>:3001
+# Monitors configured: Pi-hole, Portainer, Jellyfin (HTTP(s) type,
+# full URL including port for each)
